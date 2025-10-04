@@ -1,0 +1,106 @@
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f4f7f8, #e0e7ff); /* Added gradient background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      perspective: 1000px; /* Enable 3D perspective for animations */
+    }
+    form {
+      background: #fff;
+      padding: 30px 35px; /* Increased padding for better spacing */
+      border-radius: 15px; /* Softer border radius */
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* Deeper shadow for more depth */
+      width: 400px; /* Slightly wider form */
+      transform-style: preserve-3d; /* Preserve 3D for child elements */
+      animation: flipIn 1.5s ease-in-out forwards; /* 3D flip-in animation */
+      opacity: 0; /* Start hidden for animation */
+    }
+    @keyframes flipIn {
+      from {
+        transform: rotateY(90deg);
+        opacity: 0;
+      }
+      to {
+        transform: rotateY(0deg);
+        opacity: 1;
+      }
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333; /* Darker color for heading */
+      font-size: 24px; /* Larger font size */
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #555; /* Softer label color */
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd; /* Lighter border */
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s; /* Smooth transitions */
+    }
+    input:focus, select:focus {
+      border-color: #28a745; /* Green border on focus */
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.3); /* Glow effect on focus */
+      outline: none;
+    }
+    button {
+      background: linear-gradient(135deg, #28a745, #218838); /* Gradient button background */
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s, transform 0.3s; /* Button transitions */
+    }
+    button:hover {
+      background: linear-gradient(135deg, #218838, #1e7e34); /* Darker gradient on hover */
+      transform: translateY(-2px); /* Slight lift on hover */
+    }
+    .success, .error, .loading {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .success { color: green; }
+    .error { color: red; }
+    .loading { color: blue; } /* Style for loading message */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(244, 247, 248, 0.9); /* Semi-transparent background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      font-size: 24px;
+      color: #333;
+      animation: fadeOut 1s ease-in-out forwards;
+      animation-delay: 1s; /* Delay fade out to show briefly after open */
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; visibility: hidden; }
+    }
+    /* Added responsive design */
+    @media (max-width: 480px) {
+      form {
+        width: 90%;
+        padding: 20px;
+      }
+    }
